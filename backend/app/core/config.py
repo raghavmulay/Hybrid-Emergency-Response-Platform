@@ -22,12 +22,15 @@ class Settings(BaseSettings):
     ADMIN_EMAIL: str = os.getenv("ADMIN_EMAIL", "admin@example.com")
     ADMIN_PASSWORD: str = os.getenv("ADMIN_PASSWORD", "change-me")
 
-    # SMTP — set these in .env to enable real email sending
+    # SMTP — set these in .env to enable real email sending (deprecated)
     SMTP_HOST: str = os.getenv("SMTP_HOST", "smtp.gmail.com")
     SMTP_PORT: int = int(os.getenv("SMTP_PORT", "587"))
     SMTP_USER: str = os.getenv("SMTP_USER", "")
     SMTP_PASSWORD: str = os.getenv("SMTP_PASSWORD", "")
     SMTP_FROM: str = os.getenv("SMTP_FROM", "")
+
+    # Resend API key — preferred method for email delivery
+    RESEND_API_KEY: str = os.getenv("RESEND_API_KEY", "")
 
     # Base URL used in verification links - use RENDER URL if available
     BASE_URL: str = os.getenv("BASE_URL", "http://localhost:8000")
